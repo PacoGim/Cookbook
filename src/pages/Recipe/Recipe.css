@@ -1,0 +1,97 @@
+.recipe {
+    color: hsl(18, 100%, 10%);
+
+    .recipeImage img {
+        height: 256px;
+        object-fit: cover;
+    }
+
+    .details {
+        background-color: #fff;
+        transform: translateY(-40px);
+        border-radius: 40px 40px 0 0;
+        box-shadow: 0 10px 10px 0 rgba(0, 0, 0, .05);
+    }
+
+    .name {
+        display: inline-block;
+        width: 100%;
+        font-family: PlayPenSans;
+        font-size: 1.5rem;
+        padding: 1rem;
+        text-align: center;
+    }
+
+    .time {
+        display: flex;
+        flex-direction: row;
+        justify-content: space-evenly;
+        padding: 0 1rem;
+        text-align: center;
+
+        .timeValue {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+    }
+
+    .serveWith {
+        text-align: center;
+        padding-bottom: 1rem;
+        padding-top: .5rem;
+        font-variation-settings: "wght" 900;
+    }
+
+    .serveWithValue {
+        font-variation-settings: "wght" 500;
+    }
+
+}
+
+.preparation {
+    padding: 1rem;
+    background-color: #F3ECE4;
+    width: 95%;
+    justify-self: center;
+    border-radius: 6px;
+
+    .servings {
+        margin-bottom: 1rem;
+        padding: 1rem 1.25rem;
+        display: flex;
+        flex-direction: row;
+        justify-content: space-between;
+        align-items: center;
+        background-color: #fff;
+        border-radius: 6px;
+
+        .changePersons {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            height: 40px;
+            width: 40px;
+            font-size: 1.25rem;
+            background-color: #F1EEEA;
+            color: #D2A28B;
+            border-radius: 3px;
+            border: 1px solid #D2A28B;
+        }
+
+        .persons {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            font-variation-settings: "wght" 800;
+        }
+    }
+
+    .ingredients {
+        h1 {
+            font-family: PlayPenSans;
+            font-size: 1.5rem;
+            text-align: center;
+        }
+    }
+}

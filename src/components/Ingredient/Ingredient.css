@@ -1,0 +1,18 @@
+.ingredientItem {
+    font-family: PlayPenSans;
+    font-variation-settings: "wght" 500;
+    padding: .5rem 1rem;
+
+    .main {
+        display: flex;
+        flex-direction: row;
+        justify-content: space-between;
+    }
+
+    .detail {
+        display: block;
+        transform: translateY(-5px);
+        margin-left: 1rem;
+        font-size: .8rem;
+    }
+}

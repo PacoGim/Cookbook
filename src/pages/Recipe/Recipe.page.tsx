@@ -1,0 +1,127 @@
+import { Link, useParams } from "react-router-dom"
+import { useEffect, useState } from "react"
+
+import "./Recipe.css"
+
+import type { RecipeType } from "../../types/recipe.type"
+
+import parseTime from "../../fonctions/parseTime.fn"
+import parseServedWith from "../../fonctions/parseServeWith.fn"
+
+import { ImFire, ImClock2 } from "react-icons/im"
+import { IoAddOutline, IoRemoveOutline } from "react-icons/io5"
+
+import Ingredient from "../../components/Ingredient/Ingredient.component"
+
+export default function Recipe() {
+    const { id } = useParams()
+
+    const [recipe, setRecipe] = useState<RecipeType>()
+    const [servings, setServings] = useState<number>(1)
+
+    useEffect(() => {
+        fetch(
+            `https://raw.githubusercontent.com/PacoGim/Cookbook_Recipes/refs/heads/main/recipes/${id}.json`
+        )
+            .then(res => res.json())
+            .then(data => {
+                setRecipe(data)
+                setServings(data.servings)
+            })
+    }, [id])
+
+    return (
+        <>
+            <Link to="/">
+                <button>Return</button>
+            </Link>
+
+            <div className="recipe">
+                <div className="recipeImage">
+                    <img
+                        src={`https://raw.githubusercontent.com/PacoGim/Cookbook_Recipes/refs/heads/main/assets/${recipe?.id}_banner_big.webp`}
+                        alt=""
+                    />
+                </div>
+
+                <div className="details">
+                    <span className="name">
+                        {recipe?.name}
+                    </span>
+
+                    <div className="time">
+                        <span className="timeValue">
+                            <ImClock2 className="inlineIcon" />
+                            &nbsp;Préparation: {parseTime(recipe?.prepTime)}
+                        </span>
+
+                        <span className="timeValue">
+                            <ImFire className="inlineIcon" />
+                            &nbsp;Cuisson: {parseTime(recipe?.cookTime)}
+                        </span>
+                    </div>
+
+                    {recipe?.serveWith && (
+                        <>
+                            <div className="separator" />
+
+                            <div className="serveWith">
+                                Servir avec:&nbsp;
+
+                                <span className="serveWithValue">
+                                    {parseServedWith(recipe.serveWith)}
+                                </span>
+                            </div>
+                        </>
+                    )}
+                </div>
+            </div>
+
+            <div className="preparation">
+                <div className="servings">
+                    <span
+                        className="changePersons"
+                        onClick={() =>
+                            setServings(current =>
+                                Math.max(1, current - 1)
+                            )
+                        }
+                    >
+                        <IoRemoveOutline className="inlineIcon" />
+                    </span>
+
+                    <div className="persons">
+                        <span>{servings}</span>
+                        <span>Personnes</span>
+                    </div>
+
+                    <span
+                        className="changePersons"
+                        onClick={() =>
+                            setServings(current => current + 1)
+                        }
+                    >
+                        <IoAddOutline className="inlineIcon" />
+                    </span>
+                </div>
+
+                <div className="ingredients">
+                    <div className="separator" />
+
+                    <h1>Ingredients</h1>
+
+                    <div className="separator" />
+
+                    {recipe?.ingredients.map(ingredient => (
+                        <Ingredient
+                            key={ingredient.name}
+                            {...ingredient}
+                            servings={servings}
+                            originalServings={recipe.servings}
+                        />
+                    ))}
+                </div>
+            </div>
+        </>
+    )
+}
