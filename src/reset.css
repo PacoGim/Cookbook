@@ -100,7 +100,7 @@ h6 {
 
 /* Smarter line-breaking:
    'pretty' avoids widows (lone words on the last line of a paragraph).
-    'balance' distributes heading text more evenly across lines.
+   'balance' distributes heading text more evenly across lines. 
    Harmless in browsers that don't support them. */
 p {
     text-wrap: pretty;
