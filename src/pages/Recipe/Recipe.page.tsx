@@ -26,7 +26,7 @@ export default function Recipe() {
             .then(res => res.json())
             .then(data => {
                 setRecipe(data)
-                setServings(data.servings)
+                setServings(data.servings ?? 1)
             })
     }, [id])
 
@@ -52,12 +52,12 @@ export default function Recipe() {
                     <div className="time">
                         <span className="timeValue">
                             <ImClock2 className="inlineIcon" />
-                            &nbsp;Préparation: {parseTime(recipe?.prepTime)}
+                            &nbsp;Préparation: {parseTime(recipe?.prepTime ?? 0)}
                         </span>
 
                         <span className="timeValue">
                             <ImFire className="inlineIcon" />
-                            &nbsp;Cuisson: {parseTime(recipe?.cookTime)}
+                            &nbsp;Cuisson: {parseTime(recipe?.cookTime ?? 0)}
                         </span>
                     </div>
 
@@ -117,7 +117,7 @@ export default function Recipe() {
                             key={ingredient.name}
                             {...ingredient}
                             servings={servings}
-                            originalServings={recipe.servings}
+                            originalServings={recipe.servings ?? 1}
                         />
                     ))}
                 </div>
