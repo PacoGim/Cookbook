@@ -16,13 +16,13 @@ export default function App() {
   }, [])
 
   return (
-    <>
+    <div className="recipeList">
       {
         recipeList.map(recipe => (
           <RecipeListItem key={recipe.id} {...recipe} />
         ))
 
       }
-    </>
+    </div>
   )
 }

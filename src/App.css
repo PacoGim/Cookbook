@@ -20,8 +20,12 @@ div.separator {
     max-width: 512px;
     justify-self: center;
     box-shadow: 0 0 1000px rgba(0, 0, 0, 0.1);
-    padding: 0.25rem 0;
+    padding-bottom: 0.25rem;
     border-radius: 0 0 6px 6px;
+}
+
+.recipeList {
+    padding-top: .25rem;
 }
 
 .inlineIcon {
@@ -41,6 +45,8 @@ div.separator {
 }
 
 .footer {
+    font-family: PlayPenSans;
+    font-size: .9rem;
     text-align: center;
     background-color: #330f00;
     color: #ffdbcc;
