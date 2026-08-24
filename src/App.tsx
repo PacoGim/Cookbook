@@ -17,10 +17,14 @@ export default function App() {
 
   return (
     <>
-      <h1>CookBook</h1>
       {
         recipeList.map(recipe => (
-          <RecipeListItem key={recipe.id} {...recipe} />
+          <>
+            <RecipeListItem key={recipe.id} {...recipe} />
+            <RecipeListItem key={recipe.id + 1} {...recipe} />
+            <RecipeListItem key={recipe.id} {...recipe} />
+            <RecipeListItem key={recipe.id} {...recipe} />
+          </>
         ))
 
       }

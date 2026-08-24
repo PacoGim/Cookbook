@@ -121,20 +121,22 @@ export default function Recipe() {
                     ))}
                 </div>
             </div>
-            <div className="etapes">
+            <div className="steps">
                 <div className="separator" />
                 <h1>Étapes</h1>
                 <div className="separator" />
-                {recipe?.steps.map((step, idx) => (
-                    <div className="step">
-                        <div className="stepIdx">
-                            {idx + 1}
+                <div className="stepList">
+                    {recipe?.steps.map((step, idx) => (
+                        <div className="step">
+                            <div className="stepIdx">
+                                {idx + 1}
+                            </div>
+                            <div className="stepContent">
+                                {step}
+                            </div>
                         </div>
-                        <div className="stepContent">
-                            {step}
-                        </div>
-                    </div>
-                ))}
+                    ))}
+                </div>
             </div>
         </>
     )

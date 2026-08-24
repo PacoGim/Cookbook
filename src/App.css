@@ -16,8 +16,31 @@ div.separator {
     margin: .5rem 0;
 }
 
+.app {
+    margin-bottom: 4.5rem;
+}
+
 .inlineIcon {
     display: inline;
     vertical-align: middle;
     transform: translateY(1px);
+}
+
+.header {
+    font-family: PlayPenSans;
+    font-size: 1.5rem;
+    text-align: center;
+    background-color: #000;
+    color: #fff;
+    padding: 1rem;
+}
+
+.footer {
+    text-align: center;
+    background-color: #000;
+    color: #fff;
+    padding: 1rem;
+    position: fixed;
+    width: 100%;
+    bottom: 0;
 }

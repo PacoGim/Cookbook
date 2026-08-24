@@ -97,7 +97,7 @@
     }
 }
 
-.etapes {
+.steps {
     margin: 1rem;
     font-family: PlayPenSans;
 
@@ -105,27 +105,30 @@
         font-family: PlayPenSans;
         font-size: 1.5rem;
         text-align: center;
-        /* font-variation-settings: "wght" 600; */
     }
 
-    .step {
-        display: flex;
-        margin-bottom: 1rem;
-        align-items: center;
-        background-color: #F3ECE4;
-        padding: .5rem 1rem;
-        border-radius: 6px;
+    .stepList {
+        margin-top: 1rem;
+
+        .step {
+            display: flex;
+            margin-bottom: 1rem;
+            align-items: center;
+            background-color: #F3ECE4;
+            padding: .5rem 1rem;
+            border-radius: 6px;
 
 
-        .stepContent {
-            padding: 0 1rem;
-        }
+            .stepContent {
+                padding: 0 1rem;
+            }
 
-        .stepIdx {
-            color: #c8491b;
-            font-variation-settings: "wght" 500;
-            font-size: 2rem;
-            margin-right: 0.5rem;
+            .stepIdx {
+                color: #c8491b;
+                font-variation-settings: "wght" 500;
+                font-size: 2rem;
+                margin-right: 0.5rem;
+            }
         }
     }
 }

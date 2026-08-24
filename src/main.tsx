@@ -10,7 +10,15 @@ import Router from './Router.tsx'
 createRoot(document.getElementById('root')!).render(
   <StrictMode>
     <HashRouter>
-      <Router />
+      <div className='header'>
+        Cookbook
+      </div>
+      <div className='app'>
+        <Router />
+      </div>
+      <div className="footer">
+        Cooked with ❤️ by Paco Gimeno · MIT License · {new Date().getFullYear()}
+      </div>
     </HashRouter>
-  </StrictMode>,
+  </StrictMode>
 )
