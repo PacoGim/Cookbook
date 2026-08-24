@@ -19,12 +19,7 @@ export default function App() {
     <>
       {
         recipeList.map(recipe => (
-          <>
-            <RecipeListItem key={recipe.id} {...recipe} />
-            <RecipeListItem key={recipe.id + 1} {...recipe} />
-            <RecipeListItem key={recipe.id} {...recipe} />
-            <RecipeListItem key={recipe.id} {...recipe} />
-          </>
+          <RecipeListItem key={recipe.id} {...recipe} />
         ))
 
       }

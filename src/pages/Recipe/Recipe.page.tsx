@@ -1,16 +1,21 @@
+import "./Recipe.css"
+
+//── Libs ──────────────────────────────────────────────────
 import { Link, useParams } from "react-router-dom"
 import { useEffect, useState } from "react"
 
-import "./Recipe.css"
-
+//── Types ─────────────────────────────────────────────────
 import type { RecipeType } from "../../types/recipe.type"
 
+//── Functions ─────────────────────────────────────────────
 import parseTime from "../../fonctions/parseTime.fn"
 import parseServedWith from "../../fonctions/parseServeWith.fn"
 
+//── Icons ─────────────────────────────────────────────────
 import { ImFire, ImClock2 } from "react-icons/im"
 import { IoAddOutline, IoRemoveOutline } from "react-icons/io5"
 
+//── Components ────────────────────────────────────────────
 import Ingredient from "../../components/Ingredient/Ingredient.component"
 
 export default function Recipe() {
@@ -32,11 +37,10 @@ export default function Recipe() {
 
     return (
         <>
-            <Link to="/">
-                <button>Return</button>
-            </Link>
-
             <div className="recipe">
+                <Link to="/">
+                    <span className="return">&lt;</span>
+                </Link>
                 <div className="recipeImage">
                     <img
                         src={`https://raw.githubusercontent.com/PacoGim/Cookbook_Recipes/refs/heads/main/assets/${recipe?.id}_banner_big.webp`}
