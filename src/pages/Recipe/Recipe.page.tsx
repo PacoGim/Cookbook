@@ -43,7 +43,7 @@ export default function Recipe() {
                 </Link>
                 <div className="recipeImage">
                     <img
-                        src={`https://raw.githubusercontent.com/PacoGim/Cookbook_Recipes/refs/heads/main/assets/${recipe?.id}_banner_medium.webp`}
+                        src={`https://raw.githubusercontent.com/PacoGim/Cookbook_Recipes/refs/heads/main/assets/${recipe?.id}_banner_big.webp`}
                         alt=""
                     />
                 </div>
