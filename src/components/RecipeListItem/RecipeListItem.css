@@ -7,18 +7,17 @@
     padding: .5rem;
     background-color: #fff;
     border-radius: 10px;
-    box-shadow: 0px 0px 4px 0px rgba(47, 14, 0, 0.33);
+    box-shadow: 0px 0px 4px 0px rgba(47, 14, 0, 0.33), inset 0px 0px 0 0px #330f00;
+
+    transition: box-shadow 300ms ease-in-out;
 
     .recipeImage {
-        background-color: #fff;
+        display: flex;
 
         img {
-            display: inline-block;
             width: 96px;
-            background-color: #fff;
             border-radius: 10px;
         }
-
     }
 
     .details {
@@ -32,17 +31,38 @@
             font-size: .95rem;
             color: hsl(18, 100%, 10%);
             margin-bottom: .25rem;
+            transition: color 300ms ease-in-out;
         }
 
         .totalTime {
             font-size: .85rem;
             margin-bottom: .25rem;
             color: hsl(18, 100%, 15%);
+            transition: color 300ms ease-in-out;
         }
 
         .serveWith {
             font-size: .75rem;
             color: hsl(18, 100%, 20%);
+            transition: color 300ms ease-in-out;
+        }
+    }
+
+    &:hover {
+        box-shadow: 0px 0px 4px 0px rgba(47, 14, 0, 0.33), inset 0px -100px 0 0px #330f00;
+
+        .details {
+            .name {
+                color: hsl(18, 100%, 90%);
+            }
+
+            .totalTime {
+                color: hsl(18, 100%, 85%);
+            }
+
+            .serveWith {
+                color: hsl(18, 100%, 80%);
+            }
         }
     }
 }
