@@ -22,14 +22,26 @@ export default function Ingredient({
             <div className="main">
                 <span className="name">{name}</span>
 
-                <div className="qty">
-                    <span>{adjustedQty}</span>
-                    <span>{unit}</span>
-                </div>
+                {adjustedQty &&
+                    <div className="qty">
+                        <span>{adjustedQty}</span>
+                        <span>{updateUnit(unit)}</span>
+                    </div>
+                }
             </div>
             {detail &&
                 <span className="detail">{detail}</span>
             }
         </div>
     )
+}
+
+function updateUnit(value: string | undefined): string {
+    if (value === undefined)
+        return ""
+    if (value === "tbsp")
+        return " c. à s."
+    if (value === "tsp")
+        return " c. à c."
+    return value
 }

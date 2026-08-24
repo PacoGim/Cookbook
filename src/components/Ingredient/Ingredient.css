@@ -15,4 +15,14 @@
         margin-left: 1rem;
         font-size: .8rem;
     }
+
+    .qty {
+        background-color: #ff6e39;
+        font-variation-settings: "wght" 600;
+        color: #fff;
+        font-size: .75rem;
+        place-self: center;
+        padding: .25rem .5rem;
+        border-radius: 100px;
+    }
 }

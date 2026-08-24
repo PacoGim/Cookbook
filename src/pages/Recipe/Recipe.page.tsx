@@ -64,7 +64,6 @@ export default function Recipe() {
                     {recipe?.serveWith && (
                         <>
                             <div className="separator" />
-
                             <div className="serveWith">
                                 Servir avec:&nbsp;
 
@@ -121,6 +120,21 @@ export default function Recipe() {
                         />
                     ))}
                 </div>
+            </div>
+            <div className="etapes">
+                <div className="separator" />
+                <h1>Étapes</h1>
+                <div className="separator" />
+                {recipe?.steps.map((step, idx) => (
+                    <div className="step">
+                        <div className="stepIdx">
+                            {idx + 1}
+                        </div>
+                        <div className="stepContent">
+                            {step}
+                        </div>
+                    </div>
+                ))}
             </div>
         </>
     )
