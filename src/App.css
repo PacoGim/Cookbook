@@ -11,7 +11,7 @@ div.separator {
     border-radius: 100px;
     width: 80%;
     justify-self: center;
-    background-color: hsl(18, 100%, 10%);
+    background-color: #330f00;
     margin: .5rem 0;
 }
 
@@ -22,6 +22,17 @@ div.separator {
     box-shadow: 0 0 1000px rgba(0, 0, 0, 0.1);
     padding-bottom: 0.25rem;
     border-radius: 0 0 6px 6px;
+}
+
+.recipeFilter {
+    padding: 1rem;
+
+    .filter {
+        width: 100%;
+        border: 1px solid #330f00;
+        
+    }
+
 }
 
 .recipeList {
